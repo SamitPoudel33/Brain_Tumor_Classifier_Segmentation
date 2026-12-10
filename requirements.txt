@@ -1,0 +1,9 @@
+torchvision
+scikit-learn
+matplotlib
+numpy
+pillow
+tqdm
+pandas
+seaborn
+opencv-python

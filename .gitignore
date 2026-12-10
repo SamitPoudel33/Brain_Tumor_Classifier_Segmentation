@@ -1,0 +1,29 @@
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Dataset
+data/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Generated outputs
+outputs/checkpoints/
+outputs/graphs/
+outputs/evaluation/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
