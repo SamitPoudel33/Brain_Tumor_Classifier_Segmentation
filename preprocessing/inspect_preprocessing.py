@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 
 from PIL import Image
 
-from classifier_preprocessing import preprocess_classifier_image
+from preprocessing.classifier_preprocessing import preprocess_classifier_image
 
 
 # ============================================================

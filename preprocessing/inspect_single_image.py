@@ -3,7 +3,7 @@ import numpy as np
 
 from PIL import Image, ImageDraw
 
-from classifier_preprocessing import (
+from preprocessing.classifier_preprocessing import (
     to_grayscale,
     detect_brain_bbox,
     crop_brain,
@@ -20,7 +20,7 @@ from classifier_preprocessing import (
 
 IMAGE_PATH = (
     r"C:\Users\LQQ\Desktop\classifier1\data\cleaned"
-    r"\testing\glioma\Te-gl_1.jpg"
+    r"\testing\glioma\Te-gl_74.jpg"
 )
 
 
