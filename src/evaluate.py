@@ -101,12 +101,6 @@ def check_probabilities(probs):
         raise ValueError("Predicted probabilities do not sum to 1 for every image.")
 
 
-def cross_entropy(probs, labels):
-    """Mean cross-entropy loss (unweighted), comparable to the validation loss printed during training."""
-    p = np.clip(probs[np.arange(len(labels)), labels], 1e-12, 1.0)
-    return float(-np.log(p).mean())
-
-
 def per_class_auc(labels, probs, n_classes):
     """One-vs-rest ROC-AUC for every class (None if a class is missing from the labels)."""
     out = {}
@@ -273,9 +267,11 @@ def main():
     loader = make_loader(dataset, batch_size=args.batch_size, shuffle=False, workers=args.workers)
 
     all_probs, all_labels = [], []
+    total_loss = 0.0
     with torch.no_grad():
         for images, labels in loader:
             logits = model(images.to(device))
+            total_loss += torch.nn.functional.cross_entropy(logits, labels.to(device), reduction="sum").item()
             all_probs.append(torch.softmax(logits, dim=1).cpu().numpy())
             all_labels.append(labels.numpy())
     probs, labels = np.concatenate(all_probs), np.concatenate(all_labels)
@@ -289,7 +285,7 @@ def main():
     balanced_acc = float(balanced_accuracy_score(labels, preds))
     macro_f1 = float(f1_score(labels, preds, average="macro", zero_division=0))
     w_prec, w_rec, w_f1, _ = precision_recall_fscore_support(labels, preds, average="weighted", zero_division=0)
-    loss = cross_entropy(probs, labels)
+    loss = total_loss / len(labels)
     aucs = per_class_auc(labels, probs, n_classes)
     auc = macro_auc(labels, probs, n_classes)
     cm = confusion_matrix(labels, preds, labels=idx)
