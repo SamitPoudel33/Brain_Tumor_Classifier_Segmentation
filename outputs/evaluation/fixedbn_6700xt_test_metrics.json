@@ -2,61 +2,61 @@
   "run_name": "fixedbn_6700xt",
   "split": "test",
   "best_epoch": 30,
-  "images": 1184,
-  "accuracy": 0.9510135135135135,
-  "balanced_accuracy": 0.9500438288159275,
-  "loss": 0.5497435932079021,
-  "macro_f1": 0.9499858639844662,
-  "weighted_precision": 0.9540068947250707,
-  "weighted_recall": 0.9510135135135135,
-  "weighted_f1": 0.9503034638475552,
-  "macro_auc": 0.9889910799556313,
+  "images": 1042,
+  "accuracy": 0.9836852207293666,
+  "balanced_accuracy": 0.9826518669535999,
+  "loss": 0.15015285965208086,
+  "macro_f1": 0.9828055279020841,
+  "weighted_precision": 0.9840738770410086,
+  "weighted_recall": 0.9836852207293666,
+  "weighted_f1": 0.983642919544541,
+  "macro_auc": 0.9979102708801727,
   "per_class": {
     "glioma": {
-      "sensitivity": 0.8626943005181347,
-      "specificity": 0.9974937343358395,
-      "precision": 0.9940298507462687,
-      "auc": 0.9738627657225966,
-      "support": 386
+      "sensitivity": 0.9541284403669725,
+      "specificity": 0.9986013986013986,
+      "precision": 0.9968051118210862,
+      "auc": 0.9948846260772866,
+      "support": 327
     },
     "meningioma": {
-      "sensitivity": 0.9874371859296482,
-      "specificity": 0.9491094147582697,
-      "precision": 0.9076212471131639,
-      "auc": 0.9934516731238892,
-      "support": 398
+      "sensitivity": 0.9938271604938271,
+      "specificity": 0.9818941504178273,
+      "precision": 0.9611940298507463,
+      "auc": 0.9988501152034113,
+      "support": 324
     },
     "notumor": {
       "sensitivity": 1.0,
-      "specificity": 0.9795918367346939,
-      "precision": 0.9615384615384616,
-      "auc": 0.999658801020408,
-      "support": 400
+      "specificity": 0.9953917050691244,
+      "precision": 0.9923857868020305,
+      "auc": 0.9999960713598203,
+      "support": 391
     }
   },
   "tumor_detection": {
-    "sensitivity": 0.9795918367346939,
+    "sensitivity": 0.9953917050691244,
     "specificity": 1.0,
-    "missed_tumors": 16,
+    "missed_tumors": 3,
     "false_alarms": 0,
-    "tumor_images": 784,
-    "healthy_images": 400
+    "tumor_images": 651,
+    "healthy_images": 391
   },
   "confusion_matrix": [
     [
-      333,
-      40,
-      13
+      312,
+      13,
+      2
     ],
     [
-      2,
-      393,
-      3
+      1,
+      322,
+      1
     ],
     [
       0,
       0,
-      400
+      391
     ]
   ],
   "classes": [

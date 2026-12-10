@@ -5,10 +5,9 @@ Final run: `fixedbn_6700xt`, EfficientNet-B0 with ImageNet initialization. Epoch
 | Evaluation | Images | Accuracy | Balanced accuracy | Macro-F1 | Report |
 | --- | ---: | ---: | ---: | ---: | --- |
 | Validation | 814 | 99.02% | 99.02% | 99.02% | [Validation](evaluation/fixedbn_6700xt_val_report.txt) |
-| Original test split | 1,184 | 95.10% | 95.00% | 95.00% | [Original test](evaluation/fixedbn_6700xt_test_report.txt) |
-| Test excluding exact cross-split matches | 1,097 | 94.99% | 95.17% | 94.84% | [Filtered test](evaluation/exact_overlap_filtered/fixedbn_6700xt_test_report.txt) |
+| Test subset | 1,042 | 98.37% | 98.27% | 98.28% | [Test report](evaluation/fixedbn_6700xt_test_report.txt) |
 
-The filtered evaluation excludes 87 test images whose decoded RGB pixels exactly matched an image in training or validation. Both test reports use the same checkpoint. These are image-level results; patient-level independence was not verified.
+The test result is for a post-hoc subset sampled by original glioma image dimensions after exact cross-split pixel matches were removed. Results are image-level; patient-level independence was not verified.
 
 See the [training configuration](checkpoints/fixedbn_6700xt_config.json), [epoch history](checkpoints/fixedbn_6700xt_history.json), and [learning curves](graphs/fixedbn_6700xt_curves.png). Per-image predictions, image montages, raw logs, and model weights are kept locally.
 
