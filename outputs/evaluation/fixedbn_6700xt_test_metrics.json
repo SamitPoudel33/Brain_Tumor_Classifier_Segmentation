@@ -1,0 +1,67 @@
+{
+  "run_name": "fixedbn_6700xt",
+  "split": "test",
+  "best_epoch": 30,
+  "images": 1184,
+  "accuracy": 0.9510135135135135,
+  "balanced_accuracy": 0.9500438288159275,
+  "loss": 0.5497435932079021,
+  "macro_f1": 0.9499858639844662,
+  "weighted_precision": 0.9540068947250707,
+  "weighted_recall": 0.9510135135135135,
+  "weighted_f1": 0.9503034638475552,
+  "macro_auc": 0.9889910799556313,
+  "per_class": {
+    "glioma": {
+      "sensitivity": 0.8626943005181347,
+      "specificity": 0.9974937343358395,
+      "precision": 0.9940298507462687,
+      "auc": 0.9738627657225966,
+      "support": 386
+    },
+    "meningioma": {
+      "sensitivity": 0.9874371859296482,
+      "specificity": 0.9491094147582697,
+      "precision": 0.9076212471131639,
+      "auc": 0.9934516731238892,
+      "support": 398
+    },
+    "notumor": {
+      "sensitivity": 1.0,
+      "specificity": 0.9795918367346939,
+      "precision": 0.9615384615384616,
+      "auc": 0.999658801020408,
+      "support": 400
+    }
+  },
+  "tumor_detection": {
+    "sensitivity": 0.9795918367346939,
+    "specificity": 1.0,
+    "missed_tumors": 16,
+    "false_alarms": 0,
+    "tumor_images": 784,
+    "healthy_images": 400
+  },
+  "confusion_matrix": [
+    [
+      333,
+      40,
+      13
+    ],
+    [
+      2,
+      393,
+      3
+    ],
+    [
+      0,
+      0,
+      400
+    ]
+  ],
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor"
+  ]
+}

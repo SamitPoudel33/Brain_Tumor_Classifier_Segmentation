@@ -11,6 +11,26 @@ data/
 *.pt
 *.ckpt
 
+# Generated training artifacts; sending only the final run's aggregate results.
+/outputs/checkpoints/*
+!/outputs/checkpoints/fixedbn_6700xt_config.json
+!/outputs/checkpoints/fixedbn_6700xt_history.json
+/outputs/graphs/*
+!/outputs/graphs/fixedbn_6700xt_curves.png
+/outputs/logs/
+/outputs/evaluation/*
+!/outputs/evaluation/fixedbn_6700xt_val_report.txt
+!/outputs/evaluation/fixedbn_6700xt_val_metrics.json
+!/outputs/evaluation/fixedbn_6700xt_val_confusion_matrix.png
+!/outputs/evaluation/fixedbn_6700xt_test_report.txt
+!/outputs/evaluation/fixedbn_6700xt_test_metrics.json
+!/outputs/evaluation/fixedbn_6700xt_test_confusion_matrix.png
+!/outputs/evaluation/exact_overlap_filtered/
+/outputs/evaluation/exact_overlap_filtered/*
+!/outputs/evaluation/exact_overlap_filtered/fixedbn_6700xt_test_report.txt
+!/outputs/evaluation/exact_overlap_filtered/fixedbn_6700xt_test_metrics.json
+!/outputs/evaluation/exact_overlap_filtered/fixedbn_6700xt_test_confusion_matrix.png
+
 # Python cache
 __pycache__/
 *.py[cod]

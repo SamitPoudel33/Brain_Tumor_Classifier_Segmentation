@@ -1,0 +1,32 @@
+Run: fixedbn_6700xt | split: test | best epoch: 30 | images: 1184
+
+1. THREE-CLASS CLASSIFICATION
+  Accuracy 95.10% | Balanced accuracy 95.00% | Cross-entropy loss 0.5497
+  Macro F1 95.00% | Weighted precision 95.40% | Weighted recall 95.10% | Weighted F1 95.03%
+  Macro AUC (one-vs-rest) 98.90%
+
+              precision    recall  f1-score   support
+
+      glioma      0.994     0.863     0.924       386
+  meningioma      0.908     0.987     0.946       398
+     notumor      0.962     1.000     0.980       400
+
+    accuracy                          0.951      1184
+   macro avg      0.954     0.950     0.950      1184
+weighted avg      0.954     0.951     0.950      1184
+
+  Per-class sensitivity, specificity, precision and AUC
+    glioma       sensitivity  86.27%  specificity  99.75%  precision  99.40%  AUC  97.39%  (n=386)
+    meningioma   sensitivity  98.74%  specificity  94.91%  precision  90.76%  AUC  99.35%  (n=398)
+    notumor      sensitivity 100.00%  specificity  97.96%  precision  96.15%  AUC  99.97%  (n=400)
+
+2. TUMOR VS NO TUMOR (glioma and meningioma counted as tumor)
+  sensitivity 97.96%  specificity 100.00%
+  missed tumors: 16 of 784 tumor images | false alarms: 0 of 400 healthy images
+
+3. ERROR ANALYSIS
+  Confusion matrix (rows = true, columns = predicted)
+  ['glioma', 'meningioma', 'notumor']
+  [[333  40  13]
+   [  2 393   3]
+   [  0   0 400]]
