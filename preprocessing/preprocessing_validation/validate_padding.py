@@ -1,4 +1,4 @@
-from src.classifier_preprocessing import to_grayscale, crop_brain, normalize_intensity, pad_to_square
+from preprocessing.classifier_preprocessing import to_grayscale, crop_brain, normalize_intensity, pad_to_square
 from .common import parse_image_arg, load_image, save_comparison, save_text
 
 args = parse_image_arg("Validate square padding")

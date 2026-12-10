@@ -1,5 +1,5 @@
 from torchvision import transforms
-from src.classifier_preprocessing import get_train_transform, get_eval_transform
+from preprocessing.classifier_preprocessing import get_train_transform, get_eval_transform
 from .common import parse_image_arg, load_image, save_comparison
 
 args = parse_image_arg("Validate training-only random augmentation")

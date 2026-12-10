@@ -1,4 +1,4 @@
-from src.classifier_preprocessing import to_grayscale, crop_brain, normalize_intensity, pad_to_square, resize_image
+from preprocessing.classifier_preprocessing import to_grayscale, crop_brain, normalize_intensity, pad_to_square, resize_image
 from .common import parse_image_arg, load_image, save_comparison, save_text
 
 args = parse_image_arg("Validate resize to 224 x 224")

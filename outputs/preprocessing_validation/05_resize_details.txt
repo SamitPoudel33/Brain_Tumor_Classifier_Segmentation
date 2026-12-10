@@ -1,0 +1,1 @@
+Before shape: (433, 433)\nAfter shape: (224, 224)\n

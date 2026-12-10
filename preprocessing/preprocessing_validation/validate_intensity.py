@@ -1,5 +1,5 @@
 import numpy as np
-from src.classifier_preprocessing import to_grayscale, crop_brain, normalize_intensity
+from preprocessing.classifier_preprocessing import to_grayscale, crop_brain, normalize_intensity
 from .common import parse_image_arg, load_image, save_comparison, save_text
 
 args = parse_image_arg("Validate percentile-based intensity normalization")
@@ -7,7 +7,7 @@ image = load_image(args.image)
 gray = to_grayscale(image)
 cropped, bbox = crop_brain(gray)
 normalized = normalize_intensity(cropped)
-display = (np.clip(normalized, 0, 1) * 255).round().astype(np.uint8)
+display = normalized
 save_comparison([("Before normalization", cropped), ("After normalization", display)],
                 args.output_dir, "03_intensity_normalization.png",
                 "Stage 3 - Percentile-based intensity normalization")

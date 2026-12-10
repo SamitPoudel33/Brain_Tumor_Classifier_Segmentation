@@ -1,0 +1,1 @@
+RGB size: (224, 224)\nMode: RGB\nChannels: ('R', 'G', 'B')\n

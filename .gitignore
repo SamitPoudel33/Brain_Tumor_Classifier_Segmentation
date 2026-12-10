@@ -23,7 +23,3 @@ __pycache__/
 # IDE settings
 .vscode/
 .idea/
-
-# OS files
-.DS_Store
-Thumbs.db

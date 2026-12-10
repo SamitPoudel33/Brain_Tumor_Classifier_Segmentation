@@ -1,0 +1,1 @@
+Crop bounding box: (np.int64(3), np.int64(9), np.int64(349), np.int64(433))\nInput min/max: 0 / 255\nNormalized min/max: 0.000000 / 1.000000\nOutput dtype: float32\nPercentiles used: 0.5 and 99.5\n

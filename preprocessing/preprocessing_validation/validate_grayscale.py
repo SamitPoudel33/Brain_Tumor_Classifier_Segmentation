@@ -1,4 +1,4 @@
-from src.classifier_preprocessing import to_grayscale
+from preprocessing.classifier_preprocessing import to_grayscale
 from .common import parse_image_arg, load_image, save_comparison
 
 args = parse_image_arg("Validate grayscale conversion")
