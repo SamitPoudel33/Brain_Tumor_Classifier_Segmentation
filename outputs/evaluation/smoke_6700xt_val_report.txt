@@ -1,0 +1,34 @@
+Run: smoke_6700xt | split: val | best epoch: 2 | images: 814
+
+1. THREE-CLASS CLASSIFICATION
+  Accuracy 94.35% | Balanced accuracy 94.42% | Cross-entropy loss 0.2021
+  Macro F1 94.40% | Weighted precision 94.38% | Weighted recall 94.35% | Weighted F1 94.32%
+  Macro AUC (one-vs-rest) 99.01%
+
+              precision    recall  f1-score   support
+
+      glioma      0.922     0.968     0.944       280
+  meningioma      0.939     0.892     0.915       278
+     notumor      0.973     0.973     0.973       256
+
+    accuracy                          0.943       814
+   macro avg      0.945     0.944     0.944       814
+weighted avg      0.944     0.943     0.943       814
+
+  Per-class sensitivity, specificity, precision and AUC
+    glioma       sensitivity  96.79%  specificity  95.69%  precision  92.18%  AUC  99.55%  (n=280)
+    meningioma   sensitivity  89.21%  specificity  97.01%  precision  93.94%  AUC  98.43%  (n=278)
+    notumor      sensitivity  97.27%  specificity  98.75%  precision  97.27%  AUC  99.03%  (n=256)
+
+2. TUMOR VS NO TUMOR (glioma and meningioma counted as tumor)
+  sensitivity 98.75%  specificity 97.27%
+  missed tumors: 7 of 558 tumor images | false alarms: 7 of 256 healthy images
+
+3. ERROR ANALYSIS
+  Confusion matrix (rows = true, columns = predicted)
+  ['glioma', 'meningioma', 'notumor']
+  [[271   9   0]
+   [ 23 248   7]
+   [  0   7 249]]
+
+  Loss here 0.2021 vs saved at training time 0.2459 (DIFFERS from the loss saved during training: check that nothing changed in the data or the model)

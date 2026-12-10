@@ -11,11 +11,6 @@ data/
 *.pt
 *.ckpt
 
-# Generated outputs
-outputs/checkpoints/
-outputs/graphs/
-outputs/evaluation/
-
 # Python cache
 __pycache__/
 *.py[cod]
