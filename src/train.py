@@ -8,7 +8,7 @@ Uses ONE data module (src/dataset_loader.py) and ONE model module (src/model.py)
 1. Loads data/processed/{train,val,test} through dataset_loader (augmentation on the training set only).
 2. Builds EfficientNet-B0 (ImageNet weights) with a new 3-class head.
 3. Stage 1: trains only the new head (backbone frozen, its BatchNorm statistics fixed).
-4. Stage 2: unfreezes everything and fine-tunes (backbone LR < head LR).
+4. Stage 2: fine-tunes all weights with fixed BatchNorm statistics (backbone LR < head LR).
 5. Tracks loss, accuracy and macro-F1, saves the best checkpoint by VALIDATION loss,
    stops early, saves history and learning curves.
 The test set is never used for training or model selection.
@@ -163,6 +163,11 @@ def run_epoch(model, loader, criterion, device, optimizer=None, backbone_frozen=
     model.train(training)
     if training and backbone_frozen:
         model.features.eval()          # keep BatchNorm statistics of the frozen backbone unchanged
+    elif training:
+        # Use pretrained statistics while still learning BatchNorm scale and bias.
+        for layer in model.features.modules():
+            if isinstance(layer, nn.BatchNorm2d):
+                layer.eval()
 
     running_loss, total = 0.0, 0
     all_preds, all_labels = [], []
